@@ -4,13 +4,12 @@ const Buffer = require('buffer').Buffer
 
 module.exports = {
     data: new SlashCommandBuilder()
-        .setName('getnotd')
-        .setDescription('Replies with the Niko of the Day!'),
+        .setName('getcotd')
+        .setDescription('Replies with the Character of the Day!'),
 
     async execute(interaction) {
-        await interaction.reply("Looking for the Niko..");
+        await interaction.reply("Looking for the Character..");
         try {
-            const niko = interaction.options.getString("nikosona");
             const res =  await fetch(`${process.env.ORIGIN}/api/data/random_notd`);
             const resJson = await res.json();
             if (res.status > 299) {
@@ -46,7 +45,7 @@ module.exports = {
 
             embed = embed.addFields(fields)
 
-            await interaction.editReply({ content: 'Niko found!', embeds: [embed], files: [file] });
+            await interaction.editReply({ content: 'Character found!', embeds: [embed], files: [file] });
         } catch (error) {
             console.log(`Error: ${error}`);
             await interaction.editReply(`There was an error in TWM!`);

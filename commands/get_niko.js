@@ -4,17 +4,17 @@ const Buffer = require('buffer').Buffer
 
 module.exports = {
     data: new SlashCommandBuilder()
-        .setName('getniko')
-        .setDescription('Replies with details of that Nikosona!')
+        .setName('getchar')
+        .setDescription('Replies with details of that Character!')
         .addStringOption(o => o
-            .setName("nikosona")
-            .setDescription("The name of the Nikosona you want to get.")
+            .setName("character")
+            .setDescription("The name of the Character you want to get.")
             .setRequired(true)
         ),
     async execute(interaction) {
-        await interaction.reply("Looking for the Niko..");
+        await interaction.reply("Looking for the Character..");
         try {
-            const niko = interaction.options.getString("nikosona");
+            const niko = interaction.options.getString("character");
             const reslist = await fetch(`${apiUri}/nikos/name?name=${niko}`);
             const res = await reslist.json();
             const resJson = res[0]
@@ -51,7 +51,7 @@ module.exports = {
 
             embed = embed.addFields(fields)
 
-            await interaction.editReply({ content: 'Niko found!', embeds: [embed], files: [file] });
+            await interaction.editReply({ content: 'Character found!', embeds: [embed], files: [file] });
         } catch (error) {
             console.log(`Error: ${error}`);
             await interaction.editReply(`There was an error in TWM!`);

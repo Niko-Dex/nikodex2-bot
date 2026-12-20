@@ -4,8 +4,8 @@ const Buffer = require('buffer').Buffer
 
 module.exports = {
     data: new SlashCommandBuilder()
-        .setName('randomniko')
-        .setDescription('Replies with a random Nikosona!'),
+        .setName('randomchar')
+        .setDescription('Replies with a random Character!'),
     async execute(interaction) {
         await interaction.reply("Let me try to find one..");
         try {
